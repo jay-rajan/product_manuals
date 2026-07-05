@@ -1,0 +1,54 @@
+{% extends "manuals_app/base.html" %}
+{% block title %}Documents · Manual QA{% endblock %}
+
+{% block content %}
+<div class="grid md:grid-cols-2 gap-6">
+  <section class="bg-white rounded-lg border p-5">
+    <h2 class="font-semibold mb-3">Upload a manual (PDF)</h2>
+    <form method="post" enctype="multipart/form-data" class="space-y-3">
+      {% csrf_token %}
+      <div>
+        <label class="block text-sm text-slate-600 mb-1">Title</label>
+        {{ form.title }}
+      </div>
+      <div>
+        <label class="block text-sm text-slate-600 mb-1">PDF file</label>
+        {{ form.file }}
+      </div>
+      {% if form.errors %}
+        <p class="text-sm text-red-600">{{ form.errors }}</p>
+      {% endif %}
+      <button class="bg-blue-600 text-white rounded-md px-4 py-2 text-sm hover:bg-blue-700">
+        Upload &amp; process
+      </button>
+      <p class="text-xs text-slate-400">Processing runs synchronously — a large PDF may take a while.</p>
+    </form>
+  </section>
+
+  <section class="bg-white rounded-lg border p-5">
+    <h2 class="font-semibold mb-3">Your documents</h2>
+    <ul class="divide-y">
+      {% for doc in documents %}
+        <li class="py-2 flex items-center justify-between">
+          <a href="{% url 'document_detail' doc.pk %}" class="text-blue-600 hover:underline">{{ doc.title }}</a>
+          {% if doc.status == 'ready' %}
+            <span class="text-xs bg-green-100 text-green-700 rounded-full px-2 py-0.5">ready</span>
+          {% elif doc.status == 'failed' %}
+            <span class="text-xs bg-red-100 text-red-700 rounded-full px-2 py-0.5" title="{{ doc.error }}">failed</span>
+          {% else %}
+            <span class="text-xs bg-amber-100 text-amber-700 rounded-full px-2 py-0.5">{{ doc.get_status_display }}</span>
+          {% endif %}
+        </li>
+      {% empty %}
+        <li class="py-2 text-sm text-slate-400">No documents yet.</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+
+<div class="mt-6 text-center">
+  <a href="{% url 'ask' %}" class="inline-block bg-slate-800 text-white rounded-md px-5 py-2 text-sm hover:bg-slate-900">
+    Ask a question →
+  </a>
+</div>
+{% endblock %}

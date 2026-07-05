@@ -1,0 +1,5 @@
+# For pip users (uv users can ignore this — deps live in pyproject.toml).
+Django>=5.0,<5.2
+httpx>=0.27
+PyMuPDF>=1.24
+python-dotenv>=1.0

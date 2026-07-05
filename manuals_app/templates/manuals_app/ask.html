@@ -1,0 +1,43 @@
+{% extends "manuals_app/base.html" %}
+{% block title %}Ask · Manual QA{% endblock %}
+
+{% block content %}
+<section class="bg-white rounded-lg border p-5">
+  <h1 class="font-semibold mb-3">Ask a question</h1>
+  <form method="post" class="space-y-3">
+    {% csrf_token %}
+    {{ form.question }}
+    <button class="bg-blue-600 text-white rounded-md px-4 py-2 text-sm hover:bg-blue-700">Answer</button>
+  </form>
+</section>
+
+{% if question %}
+<section class="bg-white rounded-lg border p-5 mt-6">
+  <h2 class="font-semibold mb-2">Answer</h2>
+  <div class="text-sm text-slate-800 whitespace-pre-wrap">{{ question.answer }}</div>
+
+  <div class="mt-4 flex flex-wrap gap-2 text-xs">
+    {% if question.selected_document %}
+      <a href="{% url 'document_detail' question.selected_document.pk %}"
+         class="bg-slate-100 rounded-full px-3 py-1 hover:bg-slate-200">
+        📄 {{ question.selected_document.title }}
+      </a>
+    {% endif %}
+    {% for p in question.selected_pages %}
+      <span class="bg-blue-50 text-blue-700 rounded-full px-3 py-1">page {{ p }}</span>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if recent %}
+<section class="mt-6">
+  <h2 class="font-semibold mb-2 text-sm text-slate-500">Recent questions</h2>
+  <ul class="space-y-1 text-sm">
+    {% for q in recent %}
+      <li class="text-slate-600">• {{ q.text|truncatechars:90 }}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

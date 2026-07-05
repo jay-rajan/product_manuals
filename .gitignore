@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Secrets & local state
+.env
+db.sqlite3
+/media/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+
+# Sample PDFs (large binaries). The 10 demo manuals are force-added; the rest
+# of the local corpus stays out of git.
+/manuals/

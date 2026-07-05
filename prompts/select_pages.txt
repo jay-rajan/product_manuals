@@ -1,0 +1,14 @@
+A user asked a question about one document. Below are its page summaries (one
+per line, prefixed by page number). Choose the pages most likely to contain the
+answer.
+
+Reply with ONLY a comma-separated list of page numbers (e.g. "4, 5, 12").
+Pick between 1 and 5 pages. Nothing else.
+
+QUESTION:
+{question}
+
+PAGE SUMMARIES:
+{page_summaries}
+
+Most relevant page numbers:

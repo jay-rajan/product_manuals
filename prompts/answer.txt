@@ -1,0 +1,18 @@
+Answer the user's question using ONLY the manual pages provided below. Each page
+is labeled with its page number. Ground every claim in these pages.
+
+Rules:
+- If the answer is not in the pages, say so honestly.
+- Cite the page number(s) you used, like "(page 12)".
+- Copy numbers, units, model numbers and codes exactly.
+- End your response with a line: "Citations: page X, page Y".
+
+DOCUMENT: {title}
+
+PAGES:
+{context}
+
+QUESTION:
+{question}
+
+Answer:

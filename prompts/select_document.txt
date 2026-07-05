@@ -1,0 +1,12 @@
+A user asked a question. Below is a numbered list of documents with their
+summaries. Choose the SINGLE document most likely to answer the question.
+
+Reply with ONLY the document id number (e.g. "3"). Nothing else.
+
+QUESTION:
+{question}
+
+DOCUMENTS:
+{documents}
+
+Most relevant document id:

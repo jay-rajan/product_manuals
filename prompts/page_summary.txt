@@ -1,0 +1,14 @@
+You are summarizing ONE page of a product manual.
+
+Write a short summary (2-4 sentences) of what THIS page covers. Keep concrete
+details a reader might search for: model numbers, part names, step numbers,
+settings, specifications, warnings, and what any tables or diagrams show.
+Do not invent anything that is not on the page.
+
+DOCUMENT: {title}
+PAGE {page_number} of {page_count}
+
+PAGE TEXT:
+{text}
+
+Summary:
